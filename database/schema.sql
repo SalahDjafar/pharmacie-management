@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS users(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+  full_name TEXT NOT NULL,
+  role TEXT NOT NULL CHECK(role IN ('cashier','pharmacist','storekeeper','customer_manager','manager')),
+  active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS suppliers(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE NOT NULL, phone TEXT);
+CREATE TABLE IF NOT EXISTS medicines(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
+  active_ingredient TEXT, dosage TEXT, form TEXT,
+  price INTEGER NOT NULL CHECK(price>=0),
+  stock INTEGER NOT NULL DEFAULT 0 CHECK(stock>=0),
+  min_stock INTEGER NOT NULL DEFAULT 10 CHECK(min_stock>=0),
+  expiry_date TEXT, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS customers(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, phone TEXT, address TEXT);
+CREATE TABLE IF NOT EXISTS stock_movements(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, medicine_id INTEGER NOT NULL REFERENCES medicines(id),
+  type TEXT NOT NULL CHECK(type IN ('IN','OUT')), quantity INTEGER NOT NULL CHECK(quantity>0),
+  reason TEXT, supplier_id INTEGER REFERENCES suppliers(id),
+  user_id INTEGER REFERENCES users(id), created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sales(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER REFERENCES customers(id),
+  user_id INTEGER NOT NULL REFERENCES users(id), total INTEGER NOT NULL, paid INTEGER NOT NULL,
+  change_given INTEGER NOT NULL, created_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sale_items(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, sale_id INTEGER NOT NULL REFERENCES sales(id),
+  medicine_id INTEGER NOT NULL REFERENCES medicines(id),
+  quantity INTEGER NOT NULL CHECK(quantity>0), unit_price INTEGER NOT NULL);

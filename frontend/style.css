@@ -1,0 +1,55 @@
+:root{--bg:#f2faf6;--ink:#10291f;--muted:#5b7a6c;--line:#d7eadf;--card:#fff;--brand:#0d8a5c;--brand-d:#096b47;--soft:#e4f6ec;--red:#c0392b;--amber:#a86300;--green:#0d8a5c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0 0 .5rem;letter-spacing:-.01em}h2{font-size:1.6rem}h3{font-size:1.05rem}.muted{color:var(--muted)}[hidden]{display:none!important}
+/* Connexion */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{position:relative;color:#fff;padding:3rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;
+ background:linear-gradient(180deg,#0b6b4700 35%,#07412bcc),url(img/photo-pharmacie.jpg) center/cover,url(img/hero.svg) center/cover,#0d8a5c}
+.hero h2{font-size:2.3rem;max-width:14ch;line-height:1.1}.hero p{max-width:38ch;opacity:.95;margin:.5rem 0 0}
+.hero ul{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap}.hero li{background:#ffffff26;border:1px solid #ffffff55;padding:.25rem .8rem;border-radius:20px;font-size:.85rem;backdrop-filter:blur(4px)}
+.login-side{display:grid;place-items:center;padding:2rem;background:#fff}
+.login-card{width:min(380px,100%);display:grid;gap:.8rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.5rem;color:var(--brand-d)}.brand img{width:42px;height:42px}
+/* Application */
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:1.2rem .9rem;display:flex;flex-direction:column;gap:.5rem;position:sticky;top:0;height:100vh}
+aside .brand{font-size:1.25rem;margin-bottom:1.2rem;padding:0 .3rem}aside .brand img{width:34px;height:34px}
+nav{display:grid;gap:3px;flex:1;align-content:start}
+nav button{background:none;border:0;color:#2c4a3c;text-align:left;padding:.65rem .8rem;border-radius:10px;font:inherit;cursor:pointer}
+nav button:hover{background:var(--soft)}nav button.on{background:var(--brand);color:#fff;font-weight:600;box-shadow:0 4px 12px #0d8a5c44}
+#who{font-size:.85rem;color:var(--muted);padding:.6rem .8rem;background:var(--soft);border-radius:10px}
+main{padding:1.6rem 2rem 3rem;max-width:1250px;width:100%}
+.banner{border-radius:16px;padding:1.6rem 2rem;color:#fff;margin-bottom:1rem;min-height:140px;display:flex;flex-direction:column;justify-content:center;
+ background:linear-gradient(90deg,#096b47ee 30%,#0d8a5c55),url(img/photo-pharmacie.jpg) center/cover,url(img/hero.svg) center/cover,#0d8a5c}
+.banner h2{margin:0}.banner p{margin:.3rem 0 0;opacity:.95}
+label{display:grid;gap:.25rem;font-weight:600;font-size:.88rem}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid #bfd8cb;border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:.5rem 1rem;border:1px solid var(--brand);background:#fff;color:var(--brand-d);transition:background .15s}
+button:hover{background:var(--soft)}button.primary{background:var(--brand);color:#fff;font-weight:600}button.primary:hover{background:var(--brand-d)}
+button.ghost{border-color:var(--line);color:var(--muted)}button.danger{border-color:#e7b5ae;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:.8rem 0}.bar>*{width:auto}.bar input[type=search]{min-width:260px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;margin-bottom:1rem;overflow-x:auto;box-shadow:0 2px 10px #0d8a5c0f}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem;margin:1rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;box-shadow:0 2px 10px #0d8a5c0f;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand)}.card.orange::before{background:#e0a100}.card.red::before{background:var(--red)}
+.card b{display:block;font-size:1.65rem;color:var(--brand-d)}.card span{color:var(--muted);font-size:.85rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1rem}
+table{width:100%;border-collapse:collapse}th,td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.8rem;color:var(--brand-d);background:var(--soft)}th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td.num,th.num{text-align:right}tr:hover td{background:#f8fdfa}table.mini td{padding:.2rem .4rem;font-size:.82rem;border:0;cursor:pointer}
+.badge{display:inline-block;padding:.12rem .6rem;border-radius:20px;font-size:.78rem;font-weight:600}
+.badge.red{background:#fde7e4;color:var(--red)}.badge.orange{background:#fff0c9;color:var(--amber)}.badge.green{background:var(--soft);color:var(--brand-d)}
+.bars{display:grid;gap:.45rem}.bars div{display:grid;grid-template-columns:60px 1fr 110px;gap:.5rem;align-items:center;font-size:.85rem}
+.bars i{display:block;height:14px;background:linear-gradient(90deg,#0d8a5c,#5fd3a0);border-radius:8px;min-width:3px}
+.error{color:var(--red);font-weight:600;min-height:1.2em;margin:0}
+.pos{display:grid;grid-template-columns:minmax(280px,1fr) minmax(340px,1.2fr);gap:1rem}
+.total{font-size:1.6rem;font-weight:700;text-align:right;color:var(--brand-d)}.qty{width:75px}
+dialog{border:0;border-radius:18px;padding:1.5rem;width:min(520px,94vw);box-shadow:0 20px 60px #0a3d2a55}dialog::backdrop{background:#08241a88}
+dialog form{display:grid;gap:.7rem}.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.receipt{font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+#toast{position:fixed;bottom:1.2rem;right:1.2rem;background:var(--brand-d);color:#fff;padding:.75rem 1.1rem;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}#toast.bad{background:var(--red)}
+@media(max-width:900px){#login,.pos,#app{grid-template-columns:1fr}aside{position:static;height:auto}.hero{min-height:220px;padding:1.5rem}}
+@media print{aside,#toast{display:none}dialog{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

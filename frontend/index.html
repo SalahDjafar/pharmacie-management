@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaGest – Gestion de pharmacie</title><link rel="icon" href="img/logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="login" hidden>
+  <div class="hero"><h2>Votre pharmacie, simple et sûre.</h2><p>Stocks, ventes, péremptions et clients réunis dans un seul outil fiable.</p>
+    <ul><li>Stock en temps réel</li><li>Alertes de péremption</li><li>Caisse rapide</li></ul></div>
+  <div class="login-side"><form id="loginForm" class="login-card">
+    <div class="brand"><img src="img/logo.svg" alt="">PharmaGest</div><p class="muted">Connectez-vous pour accéder à la pharmacie.</p>
+    <label>Identifiant<input name="username" required autofocus></label>
+    <label>Mot de passe<input name="password" type="password" required></label>
+    <p class="error" id="loginError"></p>
+    <button class="primary">Se connecter</button>
+    <details><summary>Comptes de démonstration</summary><table class="mini" id="demo"></table></details>
+  </form></div>
+</section>
+<div id="app" hidden>
+  <aside><div class="brand"><img src="img/logo.svg" alt="">PharmaGest</div><nav id="nav"></nav><div id="who"></div><button id="logout" class="ghost">Déconnexion</button></aside>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
